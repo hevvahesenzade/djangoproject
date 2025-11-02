@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ question.question_text }} - Nəticələr</title>
+</head>
+<body>
+    <h1>{{ question.question_text }}</h1>
+    <ul>
+        {% for choice in question.choice_set.all %}
+            <li>{{ choice.choice_text }} — {{ choice.votes }} səs</li>
+        {% endfor %}
+    </ul>
+    <a href="{% url 'polls:index' %}">Geri</a>
+</body>
+</html>
+
